@@ -1,0 +1,169 @@
+/* --- Importación de Fuente y Reset Global --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Sistema de Diseño (Variables) --- */
+:root {
+  /* Tipografía */
+  --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --line-height: 1.6;
+
+  /* Paleta de Colores (Fondo Claro, Elementos Oscuros) */
+  --primary-color: #4a5568; /* Gris oscuro principal */
+  --primary-hover: #2d3748; /* Gris más oscuro */
+  --secondary-color: #718096; /* Gris medio */
+  --accent-color: #63b3ed; /* Azul claro para acentos */
+  --accent-hover: #4299e1; /* Azul más intenso */
+  --text-primary: #f7fafc; /* Blanco casi puro */
+  --text-secondary: #a0aec0; /* Gris claro */
+  --bg-color: #f8f7ff; /* Fondo claro pastel */
+  --surface-color: #2d3748; /* Fondo de tarjetas oscuro */
+  --surface-hover: #4a5568; /* Hover de tarjetas */
+  --border-color: #4a5568; /* Bordes */
+  --border-light: #718096; /* Bordes más claros */
+  --focus-ring-color: rgba(99, 179, 237, 0.25); /* Azul para focus */
+  --danger-color: #e53e3e; /* Rojo para eliminar */
+  --danger-hover: #c53030; /* Rojo más oscuro */
+  --success-color: #38a169; /* Verde para estados */
+  --success-hover: #2f855a; /* Verde más oscuro */
+
+  /* Tamaños y Sombras */
+  --border-radius: 12px;
+  --border-radius-lg: 20px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.4);
+
+  /* Transiciones */
+  --transition-speed: 0.2s ease;
+
+  color-scheme: dark;
+}
+
+/* --- Soporte para Modo Oscuro --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-color: #9b72d9;
+    --primary-hover: #ad8ce6;
+    --text-primary: #f8f9fa;
+    --text-secondary: #adb5bd;
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --border-color: #494949;
+    --focus-ring-color: rgba(155, 114, 217, 0.3);
+  }
+}
+
+/* --- Estilos Base del Body --- */
+body {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- NUEVO: Componentes de Layout --- */
+.container {
+  width: 100%;
+  max-width: 480px; /* Ancho máximo para contenedores de formulario */
+  padding: 1rem;   /* Padding para el contenedor principal */
+  text-align: center;
+}
+
+.card {
+  background-color: var(--surface-color); /* Usa la variable del sistema */
+  padding: 2.5rem;
+  border-radius: var(--border-radius-lg); /* Usa la variable de radio */
+  box-shadow: var(--shadow-lg); /* Usa la variable de sombra */
+  text-align: left; /* Generalmente, el texto dentro de las tarjetas está alineado a la izquierda */
+}
+
+
+/* --- Estilos de Tipografía --- */
+h1 {
+  font-size: 2.2em;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  text-align: center; /* Centrado por defecto para títulos de página */
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem; /* Espacio extra debajo de los párrafos */
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+a:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+/* --- Estilos para Formularios y Botones --- */
+input {
+  width: 100%;
+  padding: 0.8em 1em;
+  margin-bottom: 1.2rem;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 1em;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+input:focus, input:focus-visible {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--focus-ring-color);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+button {
+  width: 100%;
+  padding: 0.9em 1em;
+  border-radius: var(--border-radius);
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+button:focus, button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring-color);
+}
+
+button:active {
+    transform: translateY(0);
+}

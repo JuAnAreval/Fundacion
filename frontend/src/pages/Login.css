@@ -1,0 +1,101 @@
+/* Login.css - Fondo Claro, Elementos Oscuros */
+
+/* Contenedor principal centrado */
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f8f4ff; /* Fondo pastel claro */
+}
+
+/* Formulario */
+.login-form {
+    background-color: #2d3748; /* Fondo oscuro */
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); /* Sombra pronunciada */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #4a5568; /* Borde */
+}
+
+/* Título */
+.login-form h1 {
+    font-size: 2.5em;
+    margin-bottom: 2rem;
+    color: #f7fafc; /* Blanco */
+    font-weight: 700;
+}
+
+/* Inputs */
+.login-form input {
+    width: 100%;
+    padding: 0.8em;
+    margin-bottom: 1.2rem;
+    border-radius: 12px;
+    border: 1px solid #4a5568; /* Bordes oscuros */
+    background-color: #1a202c; /* Fondo muy oscuro */
+    color: #f7fafc; /* Texto blanco */
+    font-weight: 500;
+    font-size: 1em;
+    transition: border-color 0.2s ease;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #63b3ed; /* Azul para focus */
+    box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.25);
+}
+
+.login-form input::placeholder {
+    color: #a0aec0; /* Gris claro para placeholders */
+}
+
+/* Botón Entrar */
+.login-form .btn-login {
+    width: 100%;
+    padding: 0.9em;
+    border-radius: 12px;
+    border: none;
+    background-color: #4a5568; /* Gris oscuro */
+    color: #f7fafc; /* Blanco */
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+.login-form .btn-login:hover {
+    background-color: #2d3748; /* Gris más oscuro */
+    transform: translateY(-2px);
+}
+
+/* Botón Crear cuenta */
+.login-form .btn-register {
+    width: 100%;
+    padding: 0.9em;
+    border-radius: 12px;
+    border: 1px solid #718096; /* Borde gris medio */
+    background-color: transparent; /* Fondo transparente */
+    color: #a0aec0; /* Gris claro */
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+.login-form .btn-register:hover {
+    background-color: #4a5568; /* Gris oscuro al hover */
+    color: #f7fafc; /* Blanco */
+}
+
+/* Texto de ayuda */
+.login-form p {
+    margin-top: 1rem;
+    color: #a0aec0; /* Gris claro */
+    font-size: 0.9em;
+}

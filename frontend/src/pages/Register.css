@@ -1,0 +1,91 @@
+/* Register.css - Fondo Claro, Elementos Oscuros */
+
+/* Contenedor principal centrado */
+.register-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f8f7ff; /* Fondo claro pastel */
+}
+
+/* Formulario */
+.register-form {
+    background-color: #2d3748; /* Fondo oscuro */
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); /* Sombra pronunciada */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #4a5568; /* Borde */
+}
+
+/* Título */
+.register-form h1 {
+    font-size: 2.5em;
+    margin-bottom: 2rem;
+    color: #f7fafc; /* Blanco */
+    font-weight: 700;
+}
+
+/* Inputs */
+.register-form input {
+    width: 100%;
+    padding: 0.8em;
+    margin-bottom: 1.2rem;
+    border-radius: 12px;
+    border: 1px solid #4a5568; /* Bordes oscuros */
+    background-color: #1a202c; /* Fondo muy oscuro */
+    color: #f7fafc; /* Texto blanco */
+    font-weight: 500;
+    font-size: 1em;
+    transition: border-color 0.2s ease;
+}
+
+.register-form input:focus {
+    outline: none;
+    border-color: #63b3ed; /* Azul para focus */
+    box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.25);
+}
+
+.register-form input::placeholder {
+    color: #a0aec0; /* Gris claro para placeholders */
+}
+
+/* Botón Registrarse */
+.register-form .btn-register {
+    width: 100%;
+    padding: 0.9em;
+    border-radius: 12px;
+    border: none;
+    background-color: #4a5568; /* Gris oscuro */
+    color: #f7fafc; /* Blanco */
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 1rem;
+}
+
+.register-form .btn-register:hover {
+    background-color: #2d3748; /* Gris más oscuro */
+    transform: translateY(-2px);
+}
+
+/* Texto de ayuda */
+.register-form p {
+    margin-top: 1rem;
+    color: #a0aec0; /* Gris claro */
+    font-size: 0.9em;
+}
+
+.register-form p a {
+    color: #63b3ed; /* Azul */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-form p a:hover {
+    text-decoration: underline;
+}

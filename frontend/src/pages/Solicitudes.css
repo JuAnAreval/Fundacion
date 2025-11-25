@@ -1,0 +1,493 @@
+/* --- Variables de Diseño (Fondo Claro, Elementos Oscuros) --- */
+:root {
+    --primary-color: #4a5568;
+    --primary-hover: #2d3748;
+    --secondary-color: #718096;
+    --accent-color: #63b3ed;
+    --accent-hover: #4299e1;
+    --danger-color: #e53e3e;
+    --danger-hover: #c53030;
+    --success-color: #38a169;
+    --success-hover: #2f855a;
+    --light-bg: #f8f7ff;
+    --surface-color: #2d3748;
+    --surface-hover: #4a5568;
+    --text-primary: #f7fafc;
+    --text-secondary: #a0aec0;
+    --border-color: #4a5568;
+    --border-light: #718096;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.4);
+    --border-radius: 12px;
+}
+
+/* --- Layout Principal del Dashboard --- */
+.solicitudes-dashboard {
+    width: 100%;
+    max-width: 1600px;
+    padding: 2rem;
+    margin: 0 auto;
+    background-color: var(--light-bg);
+    min-height: 100vh;
+    color: #212529;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.dashboard-header h1 {
+    font-size: 2.2rem;
+    color: #212529;
+    margin: 0;
+}
+.dashboard-header p {
+    color: #6c757d;
+    margin: 0;
+}
+
+/* --- Tabla de Solicitudes --- */
+.solicitudes-table-container {
+    background: var(--surface-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.solicitudes-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-primary);
+}
+
+.solicitudes-table th,
+.solicitudes-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    /* --- CAMBIO VISUAL --- */
+    vertical-align: middle; /* Alinea todo al centro verticalmente */
+}
+
+.solicitudes-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.solicitudes-table tbody tr:hover {
+    background-color: var(--surface-hover);
+}
+
+.solicitudes-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Estado de Solicitud --- */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-pendiente {
+    background-color: #fbbf24;
+    color: #92400e;
+}
+
+.status-aprobada {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.status-rechazada {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.status-cancelada {
+    background-color: #a0aec0;
+    color: white;
+}
+
+/* --- Información de Usuario y Mascota --- */
+.user-info, .pet-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pet-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.user-details h4, .pet-details h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.user-details p, .pet-details p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* --- Botón Ver Requisitos --- */
+.btn-view-requisitos {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--accent-color);
+    background-color: transparent;
+    color: var(--accent-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.btn-view-requisitos:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* --- Acciones --- */
+.actions-column {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.btn-approve, .btn-reject {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+}
+
+.btn-approve {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-approve:hover {
+    background-color: var(--success-hover);
+    transform: translateY(-1px);
+}
+
+.btn-reject {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-reject:hover {
+    background-color: var(--danger-hover);
+    transform: translateY(-1px);
+}
+
+.btn-approve:disabled, .btn-reject:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Estados (Vacío, Carga, Error) y Notificaciones --- */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--surface-color);
+    border-radius: var(--border-radius);
+}
+.empty-state svg { color: var(--primary-color); margin-bottom: 1rem; }
+.empty-state h2 { color: var(--text-primary); margin-bottom: 0.5rem; }
+.empty-state p { color: var(--text-secondary); max-width: 400px; margin: 0 auto 1.5rem auto; }
+.loading-container { text-align: center; padding: 4rem; }
+.spinner { width: 48px; height: 48px; border: 4px solid var(--border-color); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin: auto; }
+.error-message { text-align: center; color: var(--danger-color); }
+.notification { position: fixed; top: 20px; right: 20px; background-color: var(--primary-color); color: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: var(--shadow-lg); z-index: 1001; animation: slideInNotification 0.5s ease forwards; }
+
+/* --- Modales --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+.modal-content {
+    background: var(--surface-color);
+    color: var(--text-primary);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* --- Modal de Requisitos con Personalidad --- */
+.requisitos-modal {
+    background: linear-gradient(135deg, var(--surface-color) 0%, var(--primary-color) 100%);
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.requisitos-modal h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.requisitos-grid {
+    margin: 1.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.requisitos-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.requisitos-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.requisitos-grid::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 3px;
+}
+
+.requisitos-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+.requisito-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.requisito-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+.requisito-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.requisito-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.requisito-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.requisito-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.requisito-value {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    word-break: break-word;
+}
+/* --- FIN CAMBIO VISUAL --- */
+
+.modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+    transform: scale(1.1);
+}
+
+/* --- Calificación con Estrellas --- */
+.stars-container {
+    display: flex;
+    /* --- CAMBIO VISUAL --- */
+    gap: 0.5rem; /* Más espacio entre estrellas */
+    margin: 1.5rem 0;
+    justify-content: center;
+}
+
+.star-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    /* --- CAMBIO VISUAL --- */
+    font-size: 2.5rem; /* Estrellas mucho más grandes */
+    padding: 0.25rem;
+    color: #fbbf24;
+    transition: transform 0.2s ease;
+}
+
+.star-button:hover {
+    /* --- CAMBIO VISUAL --- */
+    transform: scale(1.15); /* Efecto hover más notable */
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.modal-buttons .btn-confirm {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.modal-buttons .btn-confirm:hover {
+    background-color: var(--success-hover);
+}
+
+.modal-buttons .btn-cancel {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.modal-buttons .btn-cancel:hover {
+    background-color: var(--primary-color);
+}
+
+/* --- Animaciones --- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slideInNotification { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .solicitudes-table-container {
+        overflow-x: auto;
+    }
+
+    .solicitudes-table {
+        min-width: 800px;
+    }
+
+    .user-info, .pet-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .actions-column {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .btn-approve, .btn-reject {
+        width: 100%;
+        padding: 0.75rem;
+    }
+}
+
+/* --- CAMBIO VISUAL: Responsive para el modal de requisitos --- */
+@media (max-width: 600px) {
+    .requisitos-grid {
+        grid-template-columns: 1fr; /* 1 columna en pantallas pequeñas */
+    }
+}
